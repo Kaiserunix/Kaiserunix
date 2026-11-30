@@ -5,9 +5,9 @@
   "total_stars": 24,
   "total_forks": 4,
   "followers": 4,
-  "contributions": 271,
+  "contributions": 272,
   "contrib_label": "YEAR CONTRIBUTIONS",
-  "contrib_sub": "74 merged PRs",
+  "contrib_sub": "Last 12 months",
   "mcp_count": 7,
   "top_langs": [
     [
@@ -36,6 +36,6 @@
       "#64748B"
     ]
   ],
-  "divergence": "1.051509",
+  "divergence": "1.051512",
   "synced_utc": "2026-11-30 UTC"
 }

@@ -2,9 +2,9 @@
 """
 Self-hosted GitHub Telemetry SVG Generator ("Borderless Chrono-Valve x Symbolic Blueprint").
 
-Composites slender Gothic horological crystal Nixie tubes (Dark Obsidian & White-Gold
-editions) and matching blueprint panel textures with real-time GitHub API metrics,
-flowing electric conduits, and seamless edge feathering into standalone Light & Dark SVGs.
+Tuned specifically for GitHub's ~832px Profile README container (920x340 viewBox,
+~0.90x near-native render scale) with hand-bent single-wire Nixie cathode paths,
+unstable high-voltage plasma discharge, and seamless Light (White+Gold) / Dark themes.
 
 Pure Python 3 standard library — zero external dependencies.
 """
@@ -24,10 +24,10 @@ USERNAME = os.getenv("GITHUB_USERNAME", "Kaiserunix")
 ORGS = [o.strip() for o in os.getenv("GITHUB_ORGS", "ketherworks").split(",") if o.strip()]
 ORG_DISPLAY = os.getenv("GITHUB_ORG_DISPLAY", "ctxworks")
 TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
-FIXED_DIVERGENCE = os.getenv("FIXED_DIVERGENCE", "").strip()  # e.g. "1.048596" to lock on Steins Gate line
+FIXED_DIVERGENCE = os.getenv("FIXED_DIVERGENCE", "").strip()
 
-WIDTH = 1200
-HEIGHT = 400
+WIDTH = 920
+HEIGHT = 340
 
 LANG_COLORS = {
     "TypeScript": "#2B7A9E",
@@ -41,10 +41,24 @@ LANG_COLORS = {
     "C++": "#4B7EA8",
 }
 
+# Authentic hand-bent single-wire Nixie cathode filament paths (box: x in [-12, 12], y in [-29, 29])
+NIXIE_WIRE_PATHS: dict[str, str] = {
+    "0": "M 0 -29 C 10.5 -29 12.5 -15 12.5 0 C 12.5 15 10.5 29 0 29 C -10.5 29 -12.5 15 -12.5 0 C -12.5 -15 -10.5 -29 0 -29 Z",
+    "1": "M -5.5 -20 L 1 -29 L 1 29 M -6.5 29 L 7.5 29",
+    "2": "M -10.5 -17 C -10.5 -26 -5 -29 1 -29 C 8.5 -29 11.5 -23 11.5 -15 C 11.5 -6 4 1 -11.5 29 L 12.5 29",
+    "3": "M -10.5 -28 L 10.5 -28 L -2 -4 C 7.5 -4 12.5 3 12.5 12.5 C 12.5 23 6.5 29 -1 29 C -7.5 29 -11.5 25 -12.5 19",
+    "4": "M 5.5 29 L 5.5 -29 L -12.5 9.5 L 12.5 9.5",
+    "5": "M 10.5 -28 L -8.5 -28 L -10.5 -4 C -6.5 -7.5 -3 -8.5 2 -8.5 C 8.5 -8.5 12.5 -2 12.5 10.5 C 12.5 23 6.5 29 -1 29 C -7.5 29 -11.5 25 -12.5 19",
+    "6": "M 8.5 -28 C -5 -25 -12.5 -11.5 -12.5 7.5 C -12.5 22 -6.5 29 1 29 C 8.5 29 12.5 22 12.5 11.5 C 12.5 1 7.5 -4.5 0 -4.5 C -6.5 -4.5 -11.5 0 -12.5 7.5",
+    "7": "M -11.5 -28 L 11.5 -28 C 4.5 -9.5 -1 8.5 -4 29",
+    "8": "M 0 -29 C 7.5 -29 10.5 -23 10.5 -16 C 10.5 -8.5 5.5 -4 0 -3 C -6.5 -4 -10.5 -8.5 -10.5 -16 C -10.5 -23 -7.5 -29 0 -29 Z M 0 -3 C 8.5 -2 12.5 4.5 12.5 13.5 C 12.5 23 7.5 29 0 29 C -7.5 29 -12.5 23 -12.5 13.5 C -12.5 4.5 -8.5 -2 0 -3 Z",
+    "9": "M -8.5 28 C 5 25 12.5 11.5 12.5 -7.5 C 12.5 -22 6.5 -29 -1 -29 C -8.5 -29 -12.5 -22 -12.5 -11.5 C -12.5 -1 -7.5 4.5 0 4.5 C 6.5 4.5 11.5 0 12.5 -7.5",
+}
+
 
 def api_request(url: str, payload: dict[str, Any] | None = None) -> Any:
     headers = {
-        "User-Agent": "Kaiserunix-Profile-Telemetry/3.0",
+        "User-Agent": "Kaiserunix-Profile-Telemetry/4.0",
         "Accept": "application/vnd.github+json",
     }
     if TOKEN:
@@ -230,26 +244,11 @@ def load_b64_jpg(path: Path) -> str:
     return "data:image/jpeg;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
 
 
-# Authentic hand-bent single-wire Nixie cathode filament geometry (box: x in [-13, 13], y in [-31, 31])
-NIXIE_WIRE_PATHS: dict[str, str] = {
-    "0": "M 0 -30 C 11 -30 13 -16 13 0 C 13 16 11 30 0 30 C -11 30 -13 16 -13 0 C -13 -16 -11 -30 0 -30 Z",
-    "1": "M -6 -21 L 1 -30 L 1 30 M -7 30 L 8 30",
-    "2": "M -11 -18 C -11 -27 -5 -30 1 -30 C 9 -30 12 -24 12 -16 C 12 -6 4 1 -12 30 L 13 30",
-    "3": "M -11 -29 L 11 -29 L -2 -4 C 8 -4 13 3 13 13 C 13 24 7 30 -1 30 C -8 30 -12 26 -13 20",
-    "4": "M 6 30 L 6 -30 L -13 10 L 13 10",
-    "5": "M 11 -29 L -9 -29 L -11 -4 C -7 -8 -3 -9 2 -9 C 9 -9 13 -2 13 11 C 13 24 7 30 -1 30 C -8 30 -12 26 -13 20",
-    "6": "M 9 -29 C -5 -26 -13 -12 -13 8 C -13 23 -7 30 1 30 C 9 30 13 23 13 12 C 13 1 8 -5 0 -5 C -7 -5 -12 0 -13 8",
-    "7": "M -12 -29 L 12 -29 C 5 -10 -1 9 -4 30",
-    "8": "M 0 -30 C 8 -30 11 -24 11 -17 C 11 -9 6 -4 0 -3 C -7 -4 -11 -9 -11 -17 C -11 -24 -8 -30 0 -30 Z M 0 -3 C 9 -2 13 5 13 14 C 13 24 8 30 0 30 C -8 30 -13 24 -13 14 C -13 5 -9 -2 0 -3 Z",
-    "9": "M -9 29 C 5 26 13 12 13 -8 C 13 -23 7 -30 -1 -30 C -9 -30 -13 -23 -13 -12 C -13 -1 -8 5 0 5 C 7 5 12 0 13 -8",
-}
-
-
 def build_nixie_array(value: str, start_x: float, top_y: float, is_dark: bool) -> str:
-    """Place 8 borderless Gothic crystal tubes with authentic bent single-wire Nixie filaments & unstable voltage."""
-    tube_w = 62.0
-    tube_h = 190.0
-    gap = 4.0
+    """Place 8 larger borderless Gothic crystal tubes with hand-bent single-wire unstable filaments."""
+    tube_w = 56.0
+    tube_h = 172.0
+    gap = 3.0
     parts: list[str] = []
 
     blend_cls = "tube-blend-dark" if is_dark else "tube-blend-light"
@@ -257,18 +256,16 @@ def build_nixie_array(value: str, start_x: float, top_y: float, is_dark: bool) -
     dot_outer = "#FF7B1A" if is_dark else "#E08B19"
     dot_core = "#FFF7E2" if is_dark else "#8C4200"
 
-    # Stacked unlit background wire digits & crosstalk transient ghost digits
     ghost_digits = ["8", "", "3", "6", "8", "2", "0", "9"]
     flicker_classes = ["volt-a", "volt-dot", "volt-b", "volt-glitch", "volt-c", "volt-a", "volt-d", "volt-glitch2"]
-    # Slight physical depth/hand-bent offsets & subtle tube-to-tube brightness variance
-    micro_offsets = [(-0.4, 0.0, 1.0), (0.0, 0.0, 0.96), (0.5, -0.8, 0.94), (-0.7, 0.6, 0.88), (0.3, -0.4, 1.0), (0.5, 0.5, 0.95), (-0.4, -0.6, 0.92), (0.6, 0.4, 0.84)]
+    micro_offsets = [(-0.4, 0.0, 1.0), (0.0, 0.0, 0.96), (0.5, -0.7, 0.94), (-0.6, 0.6, 0.88), (0.3, -0.4, 1.0), (0.4, 0.5, 0.95), (-0.4, -0.6, 0.92), (0.6, 0.4, 0.85)]
 
     centers: list[float] = []
     for idx, ch in enumerate(value):
         x = start_x + idx * (tube_w + gap)
         cx = x + tube_w / 2.0
         centers.append(cx)
-        mesh_cy = top_y + 78.0
+        mesh_cy = top_y + 71.0
         dx, dy, base_op = micro_offsets[idx % len(micro_offsets)]
         wx = cx + dx
         wy = mesh_cy + dy
@@ -278,36 +275,31 @@ def build_nixie_array(value: str, start_x: float, top_y: float, is_dark: bool) -
         if ch == ".":
             lit = (
                 f'<g class="{f_cls}">'
-                f'<ellipse cx="{fmt(cx)}" cy="{fmt(top_y + 104)}" rx="15" ry="15" fill="url(#plasma-halo)" opacity="{"0.78" if is_dark else "0.52"}"/>'
-                f'<circle cx="{fmt(cx)}" cy="{fmt(top_y + 104)}" r="5.2" fill="{dot_outer}" filter="url(#plasma-arc)"/>'
-                f'<circle cx="{fmt(cx)}" cy="{fmt(top_y + 104)}" r="2.2" fill="{dot_core}"/>'
+                f'<ellipse cx="{fmt(cx)}" cy="{fmt(top_y + 94)}" rx="14" ry="14" fill="url(#plasma-halo)" opacity="{"0.78" if is_dark else "0.54"}"/>'
+                f'<circle cx="{fmt(cx)}" cy="{fmt(top_y + 94)}" r="5.0" fill="{dot_outer}" filter="url(#plasma-arc)"/>'
+                f'<circle cx="{fmt(cx)}" cy="{fmt(top_y + 94)}" r="2.2" fill="{dot_core}"/>'
                 f'</g>'
             )
         else:
             d_path = NIXIE_WIRE_PATHS.get(ch, NIXIE_WIRE_PATHS["0"])
             g_path = NIXIE_WIRE_PATHS.get(ghost_ch, NIXIE_WIRE_PATHS["8"])
-            # Crosstalk ghost: briefly flashes another cathode wire on unstable tubes (#4 and #8)
             crosstalk_svg = ""
             if idx in (3, 7):
                 ct_cls = "crosstalk-a" if idx == 3 else "crosstalk-b"
                 crosstalk_svg = (
-                    f'<path d="{g_path}" transform="translate({fmt(wx - 1.4)} {fmt(wy + 0.8)})" '
+                    f'<path d="{g_path}" transform="translate({fmt(wx - 1.3)} {fmt(wy + 0.7)})" '
                     f'class="wire-crosstalk {ct_cls}" filter="url(#nixie-tight)"/>'
                 )
 
-            ion_shift = "2.2" if idx in (3, 7) else "1.1"
+            ion_shift = "2.1" if idx in (3, 7) else "1.0"
             ion_op = "0.48" if idx in (3, 7) else "0.22"
             lit = (
                 f'<g opacity="{fmt(base_op)}">'
                 f'<g class="{f_cls}">'
-                f'<ellipse cx="{fmt(cx)}" cy="{fmt(mesh_cy)}" rx="19" ry="42" fill="url(#plasma-halo)" opacity="{"0.74" if is_dark else "0.42"}"/>'
-                # Stacked unlit wire cathodes behind active filament
+                f'<ellipse cx="{fmt(cx)}" cy="{fmt(mesh_cy)}" rx="18" ry="38" fill="url(#plasma-halo)" opacity="{"0.74" if is_dark else "0.42"}"/>'
                 f'<path d="{g_path}" transform="translate({fmt(cx + 0.8)} {fmt(mesh_cy - 0.5)})" class="cathode-unlit"/>'
-                # Transient unstable crosstalk ghost wire
                 f'{crosstalk_svg}'
-                # Slightly displaced ionized plasma afterimage (unstable voltage feel even in static frame)
-                f'<path d="{d_path}" transform="translate({fmt(wx + float(ion_shift))} {fmt(wy - 0.9)})" class="ion-ghost" opacity="{ion_op}" filter="url(#plasma-arc)"/>'
-                # Primary single-wire filament: plasma turbulence aura -> bright glow -> incandescent core
+                f'<path d="{d_path}" transform="translate({fmt(wx + float(ion_shift))} {fmt(wy - 0.8)})" class="ion-ghost" opacity="{ion_op}" filter="url(#plasma-arc)"/>'
                 f'<path d="{d_path}" transform="translate({fmt(wx)} {fmt(wy)})" class="wire-plasma" filter="url(#plasma-arc)"/>'
                 f'<path d="{d_path}" transform="translate({fmt(wx)} {fmt(wy)})" class="wire-glow" filter="url(#nixie-tight)"/>'
                 f'<path d="{d_path}" transform="translate({fmt(wx)} {fmt(wy)})" class="wire-core"/>'
@@ -319,39 +311,39 @@ def build_nixie_array(value: str, start_x: float, top_y: float, is_dark: bool) -
             f'    <g>\n'
             f'      <use href="#chrono-tube" x="{fmt(x)}" y="{fmt(top_y)}" class="{blend_cls}"/>\n'
             f'      {lit}\n'
-            f'      <circle cx="{fmt(cx)}" cy="{fmt(pin_y)}" r="2.0" fill="{pin_dot_color}" opacity="0.82"/>\n'
+            f'      <circle cx="{fmt(cx)}" cy="{fmt(pin_y)}" r="2.0" fill="{pin_dot_color}" opacity="0.84"/>\n'
             f'    </g>'
         )
 
     rail_y = top_y + tube_h - 3.0
-    x_first = centers[0] - 20.0
-    x_last = centers[-1] + 20.0
+    x_first = centers[0] - 18.0
+    x_last = centers[-1] + 18.0
 
     if is_dark:
-        rail_base = "rgba(229,164,77,0.32)"
+        rail_base = "rgba(229,164,77,0.34)"
         rail_pulse = "#FFD27D"
         rail_node = "#E5A44D"
         spark_col = "#FFE8B8"
     else:
-        rail_base = "rgba(184, 134, 43, 0.36)"
+        rail_base = "rgba(184, 134, 43, 0.38)"
         rail_pulse = "#D98A1C"
         rail_node = "#B88428"
         spark_col = "#D97706"
 
-    arc_y = top_y + 114.0
+    arc_y = top_y + 104.0
     micro_sparks = (
-        f'<path d="M {fmt(centers[3] - 6)} {fmt(arc_y)} L {fmt(centers[3] - 2)} {fmt(arc_y - 11)} L {fmt(centers[3] + 4)} {fmt(arc_y - 6)} L {fmt(centers[3] + 8)} {fmt(arc_y - 19)}" '
+        f'<path d="M {fmt(centers[3] - 6)} {fmt(arc_y)} L {fmt(centers[3] - 2)} {fmt(arc_y - 10)} L {fmt(centers[3] + 4)} {fmt(arc_y - 6)} L {fmt(centers[3] + 8)} {fmt(arc_y - 18)}" '
         f'fill="none" stroke="{spark_col}" stroke-width="0.9" class="spark-a" filter="url(#nixie-tight)"/>'
-        f'<path d="M {fmt(centers[7] + 5)} {fmt(arc_y + 2)} L {fmt(centers[7] + 1)} {fmt(arc_y - 10)} L {fmt(centers[7] - 5)} {fmt(arc_y - 5)} L {fmt(centers[7] - 8)} {fmt(arc_y - 18)}" '
+        f'<path d="M {fmt(centers[7] + 5)} {fmt(arc_y + 2)} L {fmt(centers[7] + 1)} {fmt(arc_y - 9)} L {fmt(centers[7] - 5)} {fmt(arc_y - 5)} L {fmt(centers[7] - 8)} {fmt(arc_y - 17)}" '
         f'fill="none" stroke="{spark_col}" stroke-width="0.9" class="spark-b" filter="url(#nixie-tight)"/>'
     )
 
     conduit_overlay = f'''    <g class="electric-layer">
       {micro_sparks}
-      <line x1="{fmt(x_first)}" y1="{fmt(rail_y)}" x2="{fmt(x_last)}" y2="{fmt(rail_y)}" stroke="{rail_base}" stroke-width="1.1"/>
-      <line x1="{fmt(x_first)}" y1="{fmt(rail_y)}" x2="{fmt(x_last)}" y2="{fmt(rail_y)}" stroke="{rail_pulse}" stroke-width="1.7" class="rail-pulse" filter="url(#nixie-tight)"/>
-      <circle cx="{fmt(x_first)}" cy="{fmt(rail_y)}" r="2.6" fill="none" stroke="{rail_node}" stroke-width="1.05"/>
-      <circle cx="{fmt(x_last)}" cy="{fmt(rail_y)}" r="2.6" fill="none" stroke="{rail_node}" stroke-width="1.05"/>
+      <line x1="{fmt(x_first)}" y1="{fmt(rail_y)}" x2="{fmt(x_last)}" y2="{fmt(rail_y)}" stroke="{rail_base}" stroke-width="1.15"/>
+      <line x1="{fmt(x_first)}" y1="{fmt(rail_y)}" x2="{fmt(x_last)}" y2="{fmt(rail_y)}" stroke="{rail_pulse}" stroke-width="1.8" class="rail-pulse" filter="url(#nixie-tight)"/>
+      <circle cx="{fmt(x_first)}" cy="{fmt(rail_y)}" r="2.7" fill="none" stroke="{rail_node}" stroke-width="1.1"/>
+      <circle cx="{fmt(x_last)}" cy="{fmt(rail_y)}" r="2.7" fill="none" stroke="{rail_node}" stroke-width="1.1"/>
     </g>'''
 
     parts.append(conduit_overlay)
@@ -365,45 +357,43 @@ def render_telemetry_svg(data: dict[str, Any], theme: str, textures_dir: Path) -
 
     if is_dark:
         page_bg = "#0D1117"
-        hairline = "rgba(180, 198, 220, 0.16)"
-        hairline_gold = "rgba(229, 164, 77, 0.42)"
+        hairline = "rgba(180, 198, 220, 0.18)"
+        hairline_gold = "rgba(229, 164, 77, 0.45)"
         text_primary = "#F3EFE6"
-        text_secondary = "#9BA9BC"
-        text_muted = "#7A899E"
-        title_gold = "#D4A359"
+        text_secondary = "#A6B4C8"
+        text_muted = "#8494AA"
+        title_gold = "#DFB066"
         accent_gold = "#E5A44D"
-        bar_track = "rgba(148, 163, 184, 0.14)"
-        scrim_color = "rgba(13, 17, 23, 0.68)"
-        # Dark glowing filament
-        f_bloom, f_mid, f_core, f_stroke = "#FF6A00", "#FFB042", "#FFF8E6", "#FFBC54"
+        bar_track = "rgba(148, 163, 184, 0.15)"
+        scrim_color = "rgba(13, 17, 23, 0.72)"
+        f_bloom, f_mid, f_core = "#FF6A00", "#FFB042", "#FFF8E6"
         halo_0, halo_55 = "#FF7A18", "#FF4500"
     else:
         page_bg = "#FFFFFF"
-        hairline = "rgba(180, 134, 48, 0.22)"
-        hairline_gold = "rgba(186, 130, 38, 0.52)"
+        hairline = "rgba(180, 134, 48, 0.24)"
+        hairline_gold = "rgba(186, 130, 38, 0.54)"
         text_primary = "#171410"
-        text_secondary = "#5C5346"
-        text_muted = "#857662"
+        text_secondary = "#544B3F"
+        text_muted = "#7D6E59"
         title_gold = "#A66E1C"
         accent_gold = "#C6831E"
-        bar_track = "rgba(180, 134, 48, 0.13)"
-        scrim_color = "rgba(255, 255, 255, 0.78)"
-        # White-and-Gold glowing amber filament (rich molten gold core for crisp legibility on crystal white)
-        f_bloom, f_mid, f_core, f_stroke = "#F59E0B", "#D97706", "#8C4200", "#F5A623"
+        bar_track = "rgba(180, 134, 48, 0.14)"
+        scrim_color = "rgba(255, 255, 255, 0.80)"
+        f_bloom, f_mid, f_core = "#F59E0B", "#D97706", "#8C4200"
         halo_0, halo_55 = "#F5B041", "#E68A00"
 
-    # Right open Swiss drafting 2x2 grid (x=646..1110)
-    rx = 646
-    rw = 464
-    mid_x = rx + rw / 2  # 878
-    row1_y = 96
-    row2_y = 186
+    # Right open Swiss drafting 2x2 grid (x=520..892, w=372 — generously sized for ~832px GitHub width)
+    rx = 520
+    rw = 372
+    mid_x = rx + rw / 2  # 706
+    row1_y = 64
+    row2_y = 152
 
     metrics = [
-        (rx + 6, row1_y, "ORIGINAL REPOS", str(data["original_repos"]), f"@{data['username']} · {data['org_display']}"),
-        (mid_x + 22, row1_y, "TOTAL STARS", str(data["total_stars"]), f"{data['total_forks']} forks · {data['followers']} followers"),
-        (rx + 6, row2_y, data["contrib_label"], str(data["contributions"]), data["contrib_sub"]),
-        (mid_x + 22, row2_y, "MCP ECOSYSTEM", str(data["mcp_count"]), "Model Context Protocol"),
+        (rx + 4, row1_y, "ORIGINAL REPOS", str(data["original_repos"]), f"@{data['username']} · {data['org_display']}"),
+        (mid_x + 16, row1_y, "TOTAL STARS", str(data["total_stars"]), f"{data['total_forks']} forks · {data['followers']} followers"),
+        (rx + 4, row2_y, data["contrib_label"], str(data["contributions"]), data["contrib_sub"]),
+        (mid_x + 16, row2_y, "MCP ECOSYSTEM", str(data["mcp_count"]), "Model Context Protocol"),
     ]
 
     metric_svgs: list[str] = []
@@ -416,14 +406,14 @@ def render_telemetry_svg(data: dict[str, Any], theme: str, textures_dir: Path) -
             f'    </g>'
         )
 
-    bar_x = rx + 6
-    bar_y = 304
-    bar_w = rw - 12
-    bar_h = 6
+    # Caliper language bar + clean 2-row spacious legend (super legible at GitHub scale)
+    bar_x = rx + 4
+    bar_y = 266
+    bar_w = rw - 8
+    bar_h = 7
     seg_svgs: list[str] = []
     leg_svgs: list[str] = []
     cur_x = float(bar_x)
-    leg_x = float(bar_x)
     for idx, (lang, pct, color) in enumerate(data["top_langs"]):
         w = max(4.0, bar_w * (pct / 100.0))
         if idx == len(data["top_langs"]) - 1:
@@ -433,11 +423,15 @@ def render_telemetry_svg(data: dict[str, Any], theme: str, textures_dir: Path) -
         )
         cur_x += w
 
+        # 3 items on row 1, remaining on row 2 for crisp readable typography
+        col = idx % 3
+        row = idx // 3
+        lx = bar_x + col * 124.0
+        ly = bar_y + 24.0 + row * 19.0
         leg_svgs.append(
-            f'<rect x="{fmt(leg_x)}" y="{bar_y + 21}" width="6" height="6" rx="1" fill="{color}"/>'
-            f'<text x="{fmt(leg_x + 11)}" y="{bar_y + 27}" class="lang-txt">{lang} {pct:.1f}%</text>'
+            f'<rect x="{fmt(lx)}" y="{fmt(ly - 6)}" width="6.5" height="6.5" rx="1" fill="{color}"/>'
+            f'<text x="{fmt(lx + 11)}" y="{fmt(ly)}" class="lang-txt">{lang} {pct:.1f}%</text>'
         )
-        leg_x += max(74.0, len(f"{lang} {pct:.1f}%") * 5.8 + 16.0)
 
     caliper_ticks = "\n      ".join(
         f'<line x1="{fmt(bar_x + i * (bar_w / 24.0))}" y1="{bar_y + bar_h + 2}" '
@@ -446,16 +440,16 @@ def render_telemetry_svg(data: dict[str, Any], theme: str, textures_dir: Path) -
         for i in range(25)
     )
 
-    # 8 floating borderless tubes centered over x=68..592 (w=524 -> 8*62 + 7*4 = 524)
-    nixie_array = build_nixie_array(data["divergence"], start_x=68.0, top_y=94.0, is_dark=is_dark)
+    # 8 floating borderless tubes spanning x=26..495 (8*56 + 7*3 = 469)
+    nixie_array = build_nixie_array(data["divergence"], start_x=26.0, top_y=70.0, is_dark=is_dark)
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="100%" role="img" aria-label="Kaiserunix Live GitHub Telemetry">
   <defs>
-    <image id="chrono-tube" href="{tube_b64}" width="62" height="190" preserveAspectRatio="xMidYMid meet"/>
+    <image id="chrono-tube" href="{tube_b64}" width="56" height="172" preserveAspectRatio="xMidYMid meet"/>
 
     <radialGradient id="plasma-halo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{halo_0}" stop-opacity="0.60"/>
-      <stop offset="55%" stop-color="{halo_55}" stop-opacity="0.20"/>
+      <stop offset="0%" stop-color="{halo_0}" stop-opacity="0.62"/>
+      <stop offset="55%" stop-color="{halo_55}" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="{halo_55}" stop-opacity="0"/>
     </radialGradient>
 
@@ -467,11 +461,11 @@ def render_telemetry_svg(data: dict[str, Any], theme: str, textures_dir: Path) -
 
     <linearGradient id="right-scrim" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{scrim_color}"/>
-      <stop offset="86%" stop-color="{scrim_color}"/>
+      <stop offset="88%" stop-color="{scrim_color}"/>
       <stop offset="100%" stop-color="{page_bg}" stop-opacity="0"/>
     </linearGradient>
 
-    <!-- Seamless edge feathering into native GitHub canvas (eliminates hard boxy border) -->
+    <!-- Gentle 20px perimeter feathering into GitHub canvas -->
     <linearGradient id="fade-top" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="{page_bg}" stop-opacity="1"/>
       <stop offset="100%" stop-color="{page_bg}" stop-opacity="0"/>
@@ -489,7 +483,6 @@ def render_telemetry_svg(data: dict[str, Any], theme: str, textures_dir: Path) -
       <stop offset="100%" stop-color="{page_bg}" stop-opacity="0"/>
     </linearGradient>
 
-    <!-- High-voltage plasma turbulence filter: gives digits an organic, unstable ionized-gas edge -->
     <filter id="plasma-arc" x="-60%" y="-60%" width="220%" height="220%">
       <feTurbulence type="fractalNoise" baseFrequency="0.09 0.24" numOctaves="2" seed="7" result="noise"/>
       <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="jitter"/>
@@ -518,19 +511,19 @@ def render_telemetry_svg(data: dict[str, Any], theme: str, textures_dir: Path) -
     .hdr-meta {{
       font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
       font-size: 10.5px;
-      letter-spacing: 1.7px;
+      letter-spacing: 1.4px;
       fill: {text_muted};
     }}
     .nixie-title {{
       font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
-      font-size: 10.5px;
-      letter-spacing: 1.8px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
       fill: {title_gold};
     }}
     .nixie-foot {{
       font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
-      font-size: 9.5px;
-      letter-spacing: 1.3px;
+      font-size: 10px;
+      letter-spacing: 1.1px;
       fill: {text_muted};
     }}
 
@@ -592,16 +585,16 @@ def render_telemetry_svg(data: dict[str, Any], theme: str, textures_dir: Path) -
     .crosstalk-b  {{ animation: crosstalkB 5.9s steps(1, end) infinite; }}
 
     .rail-pulse {{
-      stroke-dasharray: 66 500;
+      stroke-dasharray: 62 460;
       animation: currentSweep 3.2s linear infinite;
     }}
-    .spark-a {{ animation: sparkA 4.8s ease-in-out infinite; }}
-    .spark-b {{ animation: sparkB 6.7s ease-in-out infinite; }}
+    .spark-a {{ animation: sparkA 4.4s ease-in-out infinite; }}
+    .spark-b {{ animation: sparkB 5.9s ease-in-out infinite; }}
 
     .m-label {{
       font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
-      font-size: 10px;
-      letter-spacing: 1.6px;
+      font-size: 10.5px;
+      letter-spacing: 1.3px;
       fill: {text_muted};
     }}
     .m-val {{
@@ -612,12 +605,12 @@ def render_telemetry_svg(data: dict[str, Any], theme: str, textures_dir: Path) -
     }}
     .m-sub {{
       font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
-      font-size: 10.5px;
+      font-size: 11px;
       fill: {text_secondary};
     }}
     .lang-txt {{
       font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
-      font-size: 10px;
+      font-size: 10.5px;
       fill: {text_secondary};
     }}
 
@@ -669,7 +662,7 @@ def render_telemetry_svg(data: dict[str, Any], theme: str, textures_dir: Path) -
       40%           {{ opacity: 1; transform: translate(0px, 0px); }}
     }}
     @keyframes currentSweep {{
-      from {{ stroke-dashoffset: 566; }}
+      from {{ stroke-dashoffset: 522; }}
       to   {{ stroke-dashoffset: 0; }}
     }}
     @keyframes sparkA {{
@@ -700,50 +693,50 @@ def render_telemetry_svg(data: dict[str, Any], theme: str, textures_dir: Path) -
     }}
   </style>
 
-  <!-- Seamless canvas matching native GitHub page color -->
+  <!-- Seamless canvas matching GitHub native page color -->
   <rect width="{WIDTH}" height="{HEIGHT}" fill="{page_bg}"/>
-  <image href="{panel_b64}" x="0" y="0" width="{WIDTH}" height="{HEIGHT}" preserveAspectRatio="xMidYMid slice" opacity="{"0.92" if is_dark else "0.88"}"/>
+  <image href="{panel_b64}" x="0" y="0" width="{WIDTH}" height="{HEIGHT}" preserveAspectRatio="xMidYMid slice" opacity="{"0.90" if is_dark else "0.86"}"/>
 
-  <!-- Soft radial breathing backdrop under the floating crystal tubes (no box, no heavy frame) -->
-  <ellipse cx="330" cy="198" rx="300" ry="155" fill="url(#left-stage-soft)"/>
+  <!-- Soft radial backdrop under floating crystal tubes -->
+  <ellipse cx="260" cy="172" rx="258" ry="140" fill="url(#left-stage-soft)"/>
 
-  <!-- Left module: Borderless Floating 8-Cell Chrono-Valve Array -->
-  <circle cx="76" cy="66" r="2.7" fill="{accent_gold}" filter="url(#nixie-tight)"/>
-  <text x="88" y="70" class="nixie-title">CHRONO-VALVE // DIVERGENCE TELEMETRY</text>
-  <text x="586" y="70" text-anchor="end" class="hdr-meta">8-CELL ARRAY</text>
-  <line x1="72" y1="81" x2="588" y2="81" stroke="{hairline_gold}" stroke-width="0.9"/>
+  <!-- Left module: Upscaled Borderless 8-Cell Chrono-Valve Array -->
+  <circle cx="34" cy="40" r="2.8" fill="{accent_gold}" filter="url(#nixie-tight)"/>
+  <text x="46" y="44" class="nixie-title">CHRONO-VALVE // DIVERGENCE</text>
+  <text x="490" y="44" text-anchor="end" class="hdr-meta">8-CELL ARRAY</text>
+  <line x1="30" y1="54" x2="492" y2="54" stroke="{hairline_gold}" stroke-width="0.9"/>
 
 {nixie_array}
 
-  <text x="330" y="314" text-anchor="middle" class="nixie-foot">WORLDLINE INDEX · ANCHOR 1.048596 + LIVE GITHUB DELTA</text>
-  <text x="330" y="332" text-anchor="middle" class="nixie-foot" opacity="0.68">AUTO-SYNCED DAILY · @{data['username']} &amp; {data['org_display'].upper()}</text>
+  <text x="260" y="274" text-anchor="middle" class="nixie-foot">WORLDLINE INDEX · ANCHOR 1.048596 + GITHUB DELTA</text>
+  <text x="260" y="294" text-anchor="middle" class="nixie-foot" opacity="0.72">AUTO-SYNCED DAILY · @{data['username']} &amp; {data['org_display'].upper()}</text>
 
   <!-- Soft translucent scrim behind right open Swiss metrics -->
-  <rect x="634" y="48" width="498" height="304" rx="10" fill="url(#right-scrim)"/>
+  <rect x="510" y="24" width="390" height="294" rx="10" fill="url(#right-scrim)"/>
 
-  <!-- Right module: Open Swiss Drafting Telemetry Grid -->
-  <text x="{rx + 6}" y="70" class="hdr-meta">LIVE METRICS · @{data['username'].upper()}</text>
-  <text x="{rx + rw - 6}" y="70" text-anchor="end" class="hdr-meta">SYNCED · {data['synced_utc']}</text>
-  <line x1="{rx + 6}" y1="81" x2="{rx + rw - 6}" y2="81" stroke="{hairline_gold}" stroke-width="0.9"/>
+  <!-- Right module: Upscaled Open Swiss Drafting Telemetry Grid -->
+  <text x="{rx + 4}" y="44" class="hdr-meta">LIVE METRICS · @{data['username'].upper()}</text>
+  <text x="{rx + rw - 4}" y="44" text-anchor="end" class="hdr-meta">{data['synced_utc']}</text>
+  <line x1="{rx + 4}" y1="54" x2="{rx + rw - 4}" y2="54" stroke="{hairline_gold}" stroke-width="0.9"/>
 
-  <line x1="{fmt(mid_x)}" y1="94" x2="{fmt(mid_x)}" y2="262" stroke="{hairline}" stroke-width="0.85"/>
-  <line x1="{rx + 6}" y1="176" x2="{rx + rw - 6}" y2="176" stroke="{hairline}" stroke-width="0.85"/>
-  <polygon points="{fmt(mid_x)},172 {fmt(mid_x + 4)},176 {fmt(mid_x)},180 {fmt(mid_x - 4)},176" fill="{accent_gold}"/>
+  <line x1="{fmt(mid_x)}" y1="66" x2="{fmt(mid_x)}" y2="230" stroke="{hairline}" stroke-width="0.85"/>
+  <line x1="{rx + 4}" y1="146" x2="{rx + rw - 4}" y2="146" stroke="{hairline}" stroke-width="0.85"/>
+  <polygon points="{fmt(mid_x)},142 {fmt(mid_x + 4)},146 {fmt(mid_x)},150 {fmt(mid_x - 4)},146" fill="{accent_gold}"/>
 
 {"".join(metric_svgs)}
 
-  <line x1="{rx + 6}" y1="274" x2="{rx + rw - 6}" y2="274" stroke="{hairline}" stroke-width="0.85"/>
-  <text x="{bar_x}" y="294" class="m-label">LANGUAGE SPECTRUM · VERIFIED BYTES</text>
+  <line x1="{rx + 4}" y1="240" x2="{rx + rw - 4}" y2="240" stroke="{hairline}" stroke-width="0.85"/>
+  <text x="{bar_x}" y="258" class="m-label">LANGUAGE SPECTRUM · VERIFIED BYTES</text>
   <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="1.5" fill="{bar_track}"/>
   {"".join(seg_svgs)}
   {caliper_ticks}
   {"".join(leg_svgs)}
 
-  <!-- Seamless perimeter feathering into GitHub canvas (zero hard card border) -->
-  <rect x="0" y="0" width="{WIDTH}" height="32" fill="url(#fade-top)"/>
-  <rect x="0" y="{HEIGHT - 32}" width="{WIDTH}" height="32" fill="url(#fade-bottom)"/>
-  <rect x="0" y="0" width="32" height="{HEIGHT}" fill="url(#fade-left)"/>
-  <rect x="{WIDTH - 32}" y="0" width="32" height="{HEIGHT}" fill="url(#fade-right)"/>
+  <!-- Subtle 20px edge feathering into GitHub background -->
+  <rect x="0" y="0" width="{WIDTH}" height="20" fill="url(#fade-top)"/>
+  <rect x="0" y="{HEIGHT - 20}" width="{WIDTH}" height="20" fill="url(#fade-bottom)"/>
+  <rect x="0" y="0" width="20" height="{HEIGHT}" fill="url(#fade-left)"/>
+  <rect x="{WIDTH - 20}" y="0" width="20" height="{HEIGHT}" fill="url(#fade-right)"/>
 </svg>
 '''
 
