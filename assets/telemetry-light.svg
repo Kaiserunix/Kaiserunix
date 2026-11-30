@@ -335,7 +335,7 @@
     </g>    <g>
       <text x="524" y="164" class="m-label">YEAR CONTRIBUTIONS</text>
       <text x="524" y="204" class="m-val">272</text>
-      <text x="524" y="222" class="m-sub">Last 12 months</text>
+      <text x="524" y="222" class="m-sub">74 merged PRs</text>
     </g>    <g>
       <text x="722" y="164" class="m-label">MCP ECOSYSTEM</text>
       <text x="722" y="204" class="m-val">7</text>
