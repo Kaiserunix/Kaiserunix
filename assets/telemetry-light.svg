@@ -298,7 +298,7 @@
     </g>
     <g>
       <use href="#chrono-tube" x="439" y="70" class="tube-blend-light"/>
-      <g opacity="0.85"><g class="volt-glitch2"><ellipse cx="467" cy="141" rx="18" ry="38" fill="url(#plasma-halo)" opacity="0.42"/><path d="M -8.5 28 C 5 25 12.5 11.5 12.5 -7.5 C 12.5 -22 6.5 -29 -1 -29 C -8.5 -29 -12.5 -22 -12.5 -11.5 C -12.5 -1 -7.5 4.5 0 4.5 C 6.5 4.5 11.5 0 12.5 -7.5" transform="translate(467.8 140.5)" class="cathode-unlit"/><path d="M -8.5 28 C 5 25 12.5 11.5 12.5 -7.5 C 12.5 -22 6.5 -29 -1 -29 C -8.5 -29 -12.5 -22 -12.5 -11.5 C -12.5 -1 -7.5 4.5 0 4.5 C 6.5 4.5 11.5 0 12.5 -7.5" transform="translate(466.3 142.1)" class="wire-crosstalk crosstalk-b" filter="url(#nixie-tight)"/><path d="M -10.5 -17 C -10.5 -26 -5 -29 1 -29 C 8.5 -29 11.5 -23 11.5 -15 C 11.5 -6 4 1 -11.5 29 L 12.5 29" transform="translate(469.7 140.6)" class="ion-ghost" opacity="0.48" filter="url(#plasma-arc)"/><path d="M -10.5 -17 C -10.5 -26 -5 -29 1 -29 C 8.5 -29 11.5 -23 11.5 -15 C 11.5 -6 4 1 -11.5 29 L 12.5 29" transform="translate(467.6 141.4)" class="wire-plasma" filter="url(#plasma-arc)"/><path d="M -10.5 -17 C -10.5 -26 -5 -29 1 -29 C 8.5 -29 11.5 -23 11.5 -15 C 11.5 -6 4 1 -11.5 29 L 12.5 29" transform="translate(467.6 141.4)" class="wire-glow" filter="url(#nixie-tight)"/><path d="M -10.5 -17 C -10.5 -26 -5 -29 1 -29 C 8.5 -29 11.5 -23 11.5 -15 C 11.5 -6 4 1 -11.5 29 L 12.5 29" transform="translate(467.6 141.4)" class="wire-core"/></g></g>
+      <g opacity="0.85"><g class="volt-glitch2"><ellipse cx="467" cy="141" rx="18" ry="38" fill="url(#plasma-halo)" opacity="0.42"/><path d="M -8.5 28 C 5 25 12.5 11.5 12.5 -7.5 C 12.5 -22 6.5 -29 -1 -29 C -8.5 -29 -12.5 -22 -12.5 -11.5 C -12.5 -1 -7.5 4.5 0 4.5 C 6.5 4.5 11.5 0 12.5 -7.5" transform="translate(467.8 140.5)" class="cathode-unlit"/><path d="M -8.5 28 C 5 25 12.5 11.5 12.5 -7.5 C 12.5 -22 6.5 -29 -1 -29 C -8.5 -29 -12.5 -22 -12.5 -11.5 C -12.5 -1 -7.5 4.5 0 4.5 C 6.5 4.5 11.5 0 12.5 -7.5" transform="translate(466.3 142.1)" class="wire-crosstalk crosstalk-b" filter="url(#nixie-tight)"/><path d="M 0 -29 C 7.5 -29 10.5 -23 10.5 -16 C 10.5 -8.5 5.5 -4 0 -3 C -6.5 -4 -10.5 -8.5 -10.5 -16 C -10.5 -23 -7.5 -29 0 -29 Z M 0 -3 C 8.5 -2 12.5 4.5 12.5 13.5 C 12.5 23 7.5 29 0 29 C -7.5 29 -12.5 23 -12.5 13.5 C -12.5 4.5 -8.5 -2 0 -3 Z" transform="translate(469.7 140.6)" class="ion-ghost" opacity="0.48" filter="url(#plasma-arc)"/><path d="M 0 -29 C 7.5 -29 10.5 -23 10.5 -16 C 10.5 -8.5 5.5 -4 0 -3 C -6.5 -4 -10.5 -8.5 -10.5 -16 C -10.5 -23 -7.5 -29 0 -29 Z M 0 -3 C 8.5 -2 12.5 4.5 12.5 13.5 C 12.5 23 7.5 29 0 29 C -7.5 29 -12.5 23 -12.5 13.5 C -12.5 4.5 -8.5 -2 0 -3 Z" transform="translate(467.6 141.4)" class="wire-plasma" filter="url(#plasma-arc)"/><path d="M 0 -29 C 7.5 -29 10.5 -23 10.5 -16 C 10.5 -8.5 5.5 -4 0 -3 C -6.5 -4 -10.5 -8.5 -10.5 -16 C -10.5 -23 -7.5 -29 0 -29 Z M 0 -3 C 8.5 -2 12.5 4.5 12.5 13.5 C 12.5 23 7.5 29 0 29 C -7.5 29 -12.5 23 -12.5 13.5 C -12.5 4.5 -8.5 -2 0 -3 Z" transform="translate(467.6 141.4)" class="wire-glow" filter="url(#nixie-tight)"/><path d="M 0 -29 C 7.5 -29 10.5 -23 10.5 -16 C 10.5 -8.5 5.5 -4 0 -3 C -6.5 -4 -10.5 -8.5 -10.5 -16 C -10.5 -23 -7.5 -29 0 -29 Z M 0 -3 C 8.5 -2 12.5 4.5 12.5 13.5 C 12.5 23 7.5 29 0 29 C -7.5 29 -12.5 23 -12.5 13.5 C -12.5 4.5 -8.5 -2 0 -3 Z" transform="translate(467.6 141.4)" class="wire-core"/></g></g>
       <circle cx="467" cy="239" r="2.0" fill="#D98A1C" opacity="0.84"/>
     </g>
     <g class="electric-layer">
@@ -317,7 +317,7 @@
 
   <!-- Right module: Upscaled Open Swiss Drafting Telemetry Grid -->
   <text x="524" y="44" class="hdr-meta">LIVE METRICS · @KAISERUNIX</text>
-  <text x="888" y="44" text-anchor="end" class="hdr-meta">2026-12-01 UTC</text>
+  <text x="888" y="44" text-anchor="end" class="hdr-meta">2026-12-02 UTC</text>
   <line x1="524" y1="54" x2="888" y2="54" stroke="rgba(186, 130, 38, 0.54)" stroke-width="0.9"/>
 
   <line x1="706" y1="66" x2="706" y2="230" stroke="rgba(180, 134, 48, 0.24)" stroke-width="0.85"/>
@@ -334,8 +334,8 @@
       <text x="722" y="134" class="m-sub">4 forks · 4 followers</text>
     </g>    <g>
       <text x="524" y="164" class="m-label">YEAR CONTRIBUTIONS</text>
-      <text x="524" y="204" class="m-val">382</text>
-      <text x="524" y="222" class="m-sub">74 merged PRs</text>
+      <text x="524" y="204" class="m-val">384</text>
+      <text x="524" y="222" class="m-sub">75 merged PRs</text>
     </g>    <g>
       <text x="722" y="164" class="m-label">MCP ECOSYSTEM</text>
       <text x="722" y="204" class="m-val">7</text>
