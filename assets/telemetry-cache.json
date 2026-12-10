@@ -1,41 +1,41 @@
 {
   "username": "Kaiserunix",
   "org_display": "ctxworks",
-  "original_repos": 13,
+  "original_repos": 14,
   "total_stars": 21,
   "total_forks": 4,
   "followers": 4,
-  "contributions": 442,
+  "contributions": 448,
   "contrib_label": "YEAR CONTRIBUTIONS",
   "contrib_sub": "82 merged PRs",
   "mcp_count": 7,
   "top_langs": [
     [
       "TypeScript",
-      79.52515303234577,
+      73.42271511157028,
       "#2B7A9E"
     ],
     [
       "Python",
-      9.870953342471333,
+      9.113496390872609,
       "#C97A16"
     ],
     [
+      "Lean",
+      7.673594690592303,
+      "#7A8699"
+    ],
+    [
       "Rust",
-      6.381189547693989,
+      5.891522925365511,
       "#B5543E"
     ],
     [
-      "JavaScript",
-      2.3033179811600597,
-      "#B89352"
-    ],
-    [
       "Other",
-      1.919386096328848,
+      3.8986708815992936,
       "#64748B"
     ]
   ],
-  "divergence": "1.052012",
-  "synced_utc": "2026-12-09 UTC"
+  "divergence": "1.052131",
+  "synced_utc": "2026-12-10 UTC"
 }

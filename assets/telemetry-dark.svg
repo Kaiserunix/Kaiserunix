@@ -288,17 +288,17 @@
     </g>
     <g>
       <use href="#chrono-tube" x="321" y="70" class="tube-blend-dark"/>
-      <g opacity="0.95"><g class="volt-a"><ellipse cx="349" cy="141" rx="18" ry="38" fill="url(#plasma-halo)" opacity="0.74"/><path d="M -10.5 -17 C -10.5 -26 -5 -29 1 -29 C 8.5 -29 11.5 -23 11.5 -15 C 11.5 -6 4 1 -11.5 29 L 12.5 29" transform="translate(349.8 140.5)" class="cathode-unlit"/><path d="M 0 -29 C 10.5 -29 12.5 -15 12.5 0 C 12.5 15 10.5 29 0 29 C -10.5 29 -12.5 15 -12.5 0 C -12.5 -15 -10.5 -29 0 -29 Z" transform="translate(350.4 140.7)" class="ion-ghost" opacity="0.22" filter="url(#plasma-arc)"/><path d="M 0 -29 C 10.5 -29 12.5 -15 12.5 0 C 12.5 15 10.5 29 0 29 C -10.5 29 -12.5 15 -12.5 0 C -12.5 -15 -10.5 -29 0 -29 Z" transform="translate(349.4 141.5)" class="wire-plasma" filter="url(#plasma-arc)"/><path d="M 0 -29 C 10.5 -29 12.5 -15 12.5 0 C 12.5 15 10.5 29 0 29 C -10.5 29 -12.5 15 -12.5 0 C -12.5 -15 -10.5 -29 0 -29 Z" transform="translate(349.4 141.5)" class="wire-glow" filter="url(#nixie-tight)"/><path d="M 0 -29 C 10.5 -29 12.5 -15 12.5 0 C 12.5 15 10.5 29 0 29 C -10.5 29 -12.5 15 -12.5 0 C -12.5 -15 -10.5 -29 0 -29 Z" transform="translate(349.4 141.5)" class="wire-core"/></g></g>
+      <g opacity="0.95"><g class="volt-a"><ellipse cx="349" cy="141" rx="18" ry="38" fill="url(#plasma-halo)" opacity="0.74"/><path d="M -10.5 -17 C -10.5 -26 -5 -29 1 -29 C 8.5 -29 11.5 -23 11.5 -15 C 11.5 -6 4 1 -11.5 29 L 12.5 29" transform="translate(349.8 140.5)" class="cathode-unlit"/><path d="M -5.5 -20 L 1 -29 L 1 29 M -6.5 29 L 7.5 29" transform="translate(350.4 140.7)" class="ion-ghost" opacity="0.22" filter="url(#plasma-arc)"/><path d="M -5.5 -20 L 1 -29 L 1 29 M -6.5 29 L 7.5 29" transform="translate(349.4 141.5)" class="wire-plasma" filter="url(#plasma-arc)"/><path d="M -5.5 -20 L 1 -29 L 1 29 M -6.5 29 L 7.5 29" transform="translate(349.4 141.5)" class="wire-glow" filter="url(#nixie-tight)"/><path d="M -5.5 -20 L 1 -29 L 1 29 M -6.5 29 L 7.5 29" transform="translate(349.4 141.5)" class="wire-core"/></g></g>
       <circle cx="349" cy="239" r="2.0" fill="#FFD080" opacity="0.84"/>
     </g>
     <g>
       <use href="#chrono-tube" x="380" y="70" class="tube-blend-dark"/>
-      <g opacity="0.92"><g class="volt-d"><ellipse cx="408" cy="141" rx="18" ry="38" fill="url(#plasma-halo)" opacity="0.74"/><path d="M 0 -29 C 10.5 -29 12.5 -15 12.5 0 C 12.5 15 10.5 29 0 29 C -10.5 29 -12.5 15 -12.5 0 C -12.5 -15 -10.5 -29 0 -29 Z" transform="translate(408.8 140.5)" class="cathode-unlit"/><path d="M -5.5 -20 L 1 -29 L 1 29 M -6.5 29 L 7.5 29" transform="translate(408.6 139.6)" class="ion-ghost" opacity="0.22" filter="url(#plasma-arc)"/><path d="M -5.5 -20 L 1 -29 L 1 29 M -6.5 29 L 7.5 29" transform="translate(407.6 140.4)" class="wire-plasma" filter="url(#plasma-arc)"/><path d="M -5.5 -20 L 1 -29 L 1 29 M -6.5 29 L 7.5 29" transform="translate(407.6 140.4)" class="wire-glow" filter="url(#nixie-tight)"/><path d="M -5.5 -20 L 1 -29 L 1 29 M -6.5 29 L 7.5 29" transform="translate(407.6 140.4)" class="wire-core"/></g></g>
+      <g opacity="0.92"><g class="volt-d"><ellipse cx="408" cy="141" rx="18" ry="38" fill="url(#plasma-halo)" opacity="0.74"/><path d="M 0 -29 C 10.5 -29 12.5 -15 12.5 0 C 12.5 15 10.5 29 0 29 C -10.5 29 -12.5 15 -12.5 0 C -12.5 -15 -10.5 -29 0 -29 Z" transform="translate(408.8 140.5)" class="cathode-unlit"/><path d="M -10.5 -28 L 10.5 -28 L -2 -4 C 7.5 -4 12.5 3 12.5 12.5 C 12.5 23 6.5 29 -1 29 C -7.5 29 -11.5 25 -12.5 19" transform="translate(408.6 139.6)" class="ion-ghost" opacity="0.22" filter="url(#plasma-arc)"/><path d="M -10.5 -28 L 10.5 -28 L -2 -4 C 7.5 -4 12.5 3 12.5 12.5 C 12.5 23 6.5 29 -1 29 C -7.5 29 -11.5 25 -12.5 19" transform="translate(407.6 140.4)" class="wire-plasma" filter="url(#plasma-arc)"/><path d="M -10.5 -28 L 10.5 -28 L -2 -4 C 7.5 -4 12.5 3 12.5 12.5 C 12.5 23 6.5 29 -1 29 C -7.5 29 -11.5 25 -12.5 19" transform="translate(407.6 140.4)" class="wire-glow" filter="url(#nixie-tight)"/><path d="M -10.5 -28 L 10.5 -28 L -2 -4 C 7.5 -4 12.5 3 12.5 12.5 C 12.5 23 6.5 29 -1 29 C -7.5 29 -11.5 25 -12.5 19" transform="translate(407.6 140.4)" class="wire-core"/></g></g>
       <circle cx="408" cy="239" r="2.0" fill="#FFD080" opacity="0.84"/>
     </g>
     <g>
       <use href="#chrono-tube" x="439" y="70" class="tube-blend-dark"/>
-      <g opacity="0.85"><g class="volt-glitch2"><ellipse cx="467" cy="141" rx="18" ry="38" fill="url(#plasma-halo)" opacity="0.74"/><path d="M -8.5 28 C 5 25 12.5 11.5 12.5 -7.5 C 12.5 -22 6.5 -29 -1 -29 C -8.5 -29 -12.5 -22 -12.5 -11.5 C -12.5 -1 -7.5 4.5 0 4.5 C 6.5 4.5 11.5 0 12.5 -7.5" transform="translate(467.8 140.5)" class="cathode-unlit"/><path d="M -8.5 28 C 5 25 12.5 11.5 12.5 -7.5 C 12.5 -22 6.5 -29 -1 -29 C -8.5 -29 -12.5 -22 -12.5 -11.5 C -12.5 -1 -7.5 4.5 0 4.5 C 6.5 4.5 11.5 0 12.5 -7.5" transform="translate(466.3 142.1)" class="wire-crosstalk crosstalk-b" filter="url(#nixie-tight)"/><path d="M -10.5 -17 C -10.5 -26 -5 -29 1 -29 C 8.5 -29 11.5 -23 11.5 -15 C 11.5 -6 4 1 -11.5 29 L 12.5 29" transform="translate(469.7 140.6)" class="ion-ghost" opacity="0.48" filter="url(#plasma-arc)"/><path d="M -10.5 -17 C -10.5 -26 -5 -29 1 -29 C 8.5 -29 11.5 -23 11.5 -15 C 11.5 -6 4 1 -11.5 29 L 12.5 29" transform="translate(467.6 141.4)" class="wire-plasma" filter="url(#plasma-arc)"/><path d="M -10.5 -17 C -10.5 -26 -5 -29 1 -29 C 8.5 -29 11.5 -23 11.5 -15 C 11.5 -6 4 1 -11.5 29 L 12.5 29" transform="translate(467.6 141.4)" class="wire-glow" filter="url(#nixie-tight)"/><path d="M -10.5 -17 C -10.5 -26 -5 -29 1 -29 C 8.5 -29 11.5 -23 11.5 -15 C 11.5 -6 4 1 -11.5 29 L 12.5 29" transform="translate(467.6 141.4)" class="wire-core"/></g></g>
+      <g opacity="0.85"><g class="volt-glitch2"><ellipse cx="467" cy="141" rx="18" ry="38" fill="url(#plasma-halo)" opacity="0.74"/><path d="M -8.5 28 C 5 25 12.5 11.5 12.5 -7.5 C 12.5 -22 6.5 -29 -1 -29 C -8.5 -29 -12.5 -22 -12.5 -11.5 C -12.5 -1 -7.5 4.5 0 4.5 C 6.5 4.5 11.5 0 12.5 -7.5" transform="translate(467.8 140.5)" class="cathode-unlit"/><path d="M -8.5 28 C 5 25 12.5 11.5 12.5 -7.5 C 12.5 -22 6.5 -29 -1 -29 C -8.5 -29 -12.5 -22 -12.5 -11.5 C -12.5 -1 -7.5 4.5 0 4.5 C 6.5 4.5 11.5 0 12.5 -7.5" transform="translate(466.3 142.1)" class="wire-crosstalk crosstalk-b" filter="url(#nixie-tight)"/><path d="M -5.5 -20 L 1 -29 L 1 29 M -6.5 29 L 7.5 29" transform="translate(469.7 140.6)" class="ion-ghost" opacity="0.48" filter="url(#plasma-arc)"/><path d="M -5.5 -20 L 1 -29 L 1 29 M -6.5 29 L 7.5 29" transform="translate(467.6 141.4)" class="wire-plasma" filter="url(#plasma-arc)"/><path d="M -5.5 -20 L 1 -29 L 1 29 M -6.5 29 L 7.5 29" transform="translate(467.6 141.4)" class="wire-glow" filter="url(#nixie-tight)"/><path d="M -5.5 -20 L 1 -29 L 1 29 M -6.5 29 L 7.5 29" transform="translate(467.6 141.4)" class="wire-core"/></g></g>
       <circle cx="467" cy="239" r="2.0" fill="#FFD080" opacity="0.84"/>
     </g>
     <g class="electric-layer">
@@ -317,7 +317,7 @@
 
   <!-- Right module: Upscaled Open Swiss Drafting Telemetry Grid -->
   <text x="524" y="44" class="hdr-meta">LIVE METRICS · @KAISERUNIX</text>
-  <text x="888" y="44" text-anchor="end" class="hdr-meta">2026-12-09 UTC</text>
+  <text x="888" y="44" text-anchor="end" class="hdr-meta">2026-12-10 UTC</text>
   <line x1="524" y1="54" x2="888" y2="54" stroke="rgba(229, 164, 77, 0.45)" stroke-width="0.9"/>
 
   <line x1="706" y1="66" x2="706" y2="230" stroke="rgba(180, 198, 220, 0.18)" stroke-width="0.85"/>
@@ -326,7 +326,7 @@
 
     <g>
       <text x="524" y="76" class="m-label">ORIGINAL REPOS</text>
-      <text x="524" y="116" class="m-val">13</text>
+      <text x="524" y="116" class="m-val">14</text>
       <text x="524" y="134" class="m-sub">@Kaiserunix · ctxworks</text>
     </g>    <g>
       <text x="722" y="76" class="m-label">TOTAL STARS</text>
@@ -334,7 +334,7 @@
       <text x="722" y="134" class="m-sub">4 forks · 4 followers</text>
     </g>    <g>
       <text x="524" y="164" class="m-label">YEAR CONTRIBUTIONS</text>
-      <text x="524" y="204" class="m-val">442</text>
+      <text x="524" y="204" class="m-val">448</text>
       <text x="524" y="222" class="m-sub">82 merged PRs</text>
     </g>    <g>
       <text x="722" y="164" class="m-label">MCP ECOSYSTEM</text>
@@ -345,7 +345,7 @@
   <line x1="524" y1="240" x2="888" y2="240" stroke="rgba(180, 198, 220, 0.18)" stroke-width="0.85"/>
   <text x="524" y="258" class="m-label">LANGUAGE SPECTRUM · VERIFIED BYTES</text>
   <rect x="524" y="266" width="364" height="7" rx="1.5" fill="rgba(148, 163, 184, 0.15)"/>
-  <rect x="524" y="266" width="287.47" height="7" rx="1.5" fill="#2B7A9E"/><rect x="813.47" y="266" width="33.93" height="7" rx="1.5" fill="#C97A16"/><rect x="849.4" y="266" width="21.23" height="7" rx="1.5" fill="#B5543E"/><rect x="872.63" y="266" width="6.38" height="7" rx="1.5" fill="#B89352"/><rect x="881.01" y="266" width="4.99" height="7" rx="1.5" fill="#64748B"/>
+  <rect x="524" y="266" width="265.26" height="7" rx="1.5" fill="#2B7A9E"/><rect x="791.26" y="266" width="31.17" height="7" rx="1.5" fill="#C97A16"/><rect x="824.43" y="266" width="25.93" height="7" rx="1.5" fill="#7A8699"/><rect x="852.36" y="266" width="19.45" height="7" rx="1.5" fill="#B5543E"/><rect x="873.81" y="266" width="12.19" height="7" rx="1.5" fill="#64748B"/>
   <line x1="524" y1="275" x2="524" y2="280" stroke="#8494AA" stroke-width="0.65" opacity="0.55"/>
       <line x1="539.17" y1="275" x2="539.17" y2="277" stroke="#8494AA" stroke-width="0.65" opacity="0.55"/>
       <line x1="554.33" y1="275" x2="554.33" y2="277" stroke="#8494AA" stroke-width="0.65" opacity="0.55"/>
@@ -371,7 +371,7 @@
       <line x1="857.67" y1="275" x2="857.67" y2="277" stroke="#8494AA" stroke-width="0.65" opacity="0.55"/>
       <line x1="872.83" y1="275" x2="872.83" y2="277" stroke="#8494AA" stroke-width="0.65" opacity="0.55"/>
       <line x1="888" y1="275" x2="888" y2="280" stroke="#8494AA" stroke-width="0.65" opacity="0.55"/>
-  <rect x="524" y="284" width="6.5" height="6.5" rx="1" fill="#2B7A9E"/><text x="535" y="290" class="lang-txt">TypeScript 79.5%</text><rect x="648" y="284" width="6.5" height="6.5" rx="1" fill="#C97A16"/><text x="659" y="290" class="lang-txt">Python 9.9%</text><rect x="772" y="284" width="6.5" height="6.5" rx="1" fill="#B5543E"/><text x="783" y="290" class="lang-txt">Rust 6.4%</text><rect x="524" y="303" width="6.5" height="6.5" rx="1" fill="#B89352"/><text x="535" y="309" class="lang-txt">JavaScript 2.3%</text><rect x="648" y="303" width="6.5" height="6.5" rx="1" fill="#64748B"/><text x="659" y="309" class="lang-txt">Other 1.9%</text>
+  <rect x="524" y="284" width="6.5" height="6.5" rx="1" fill="#2B7A9E"/><text x="535" y="290" class="lang-txt">TypeScript 73.4%</text><rect x="648" y="284" width="6.5" height="6.5" rx="1" fill="#C97A16"/><text x="659" y="290" class="lang-txt">Python 9.1%</text><rect x="772" y="284" width="6.5" height="6.5" rx="1" fill="#7A8699"/><text x="783" y="290" class="lang-txt">Lean 7.7%</text><rect x="524" y="303" width="6.5" height="6.5" rx="1" fill="#B5543E"/><text x="535" y="309" class="lang-txt">Rust 5.9%</text><rect x="648" y="303" width="6.5" height="6.5" rx="1" fill="#64748B"/><text x="659" y="309" class="lang-txt">Other 3.9%</text>
 
   <!-- Subtle 20px edge feathering into GitHub background -->
   <rect x="0" y="0" width="920" height="20" fill="url(#fade-top)"/>
